@@ -120,13 +120,12 @@ ahl-standings::part(row-pos-8) { border-bottom: 2px dashed var(--vx-accent); }
 /* karty týmů jako .vt-card */
 .vx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
 .vx-card { position: relative; border: 1px solid var(--vx-border); border-radius: 14px; background: #fff; padding: 18px 14px 14px; text-align: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); overflow: hidden; transition: background .15s ease, box-shadow .15s ease; }
-.vx-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c, #999); }
 .vx-card:hover { background: var(--vx-card-hi); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
 .vx-card-link { display: block; color: inherit !important; text-decoration: none !important; }
 .vx-card-link::after { content: ""; position: absolute; inset: 0; } /* celá karta je odkaz */
 .vx-logo { width: 128px; height: 128px; margin: 6px auto 12px; display: flex; align-items: center; justify-content: center; }
 .vx-logo img { max-width: 100%; max-height: 100%; display: block; }
-.vx-fallback { width: 96px; height: 96px; border-radius: 50%; background: var(--c, #999); color: #fff; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
+.vx-fallback { width: 96px; height: 96px; border-radius: 50%; background: var(--vx-card-hi); color: var(--vx-muted); font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
 .vx-name { display: block; font-weight: 800; font-size: 16px; line-height: 1.25; margin: 0 0 6px; color: #111; text-transform: uppercase; }
 .vx-meta { display: block; font-size: 13px; color: var(--vx-muted); }
 .vx-meta b { color: var(--vx-accent); }

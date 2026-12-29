@@ -3,33 +3,26 @@
    - úvod: přepínač kategorií statistik (atribut category na <ahl-leaders>)
    - /tymy-2/: přehled týmů z AHL, s ?tym=<slug> detail týmu se soupiskou
    - /hrac/: jméno hráče do nadpisu stránky
-   - barvy týmů ve všech komponentách přes ::part(team-<slug>)
    Načítá se s defer za ahl.js, takže window.AHL už existuje.
    ========================================================== */
 (function () {
   "use strict";
 
-  /* Barvy a Instagram týmů (z původní stránky Týmy), klíč = slug klubu na AHL. */
+  /* Instagram týmů (z původní stránky Týmy), klíč = slug klubu na AHL. */
   var TEAM_EXTRA = {
-    hchalenkov:   { color: "#149438", ig: "hc_halenkov" },
-    hostalkova:   { color: "#DA121A", ig: "" },
-    lions_zlin:   { color: "#CD343E", ig: "" },
-    metropol:     { color: "#D6B169", ig: "" },
-    hcrejnoci:    { color: "#3590C2", ig: "hcrejnoci" },
-    hovezibulls:  { color: "#971016", ig: "hovezibulls" },
-    lhsports:     { color: "#F1B134", ig: "" },
-    cocks:        { color: "#953DC3", ig: "" },
-    roznovbruins: { color: "#EEB302", ig: "roznov_bruins" },
-    vegas:        { color: "#B4975A", ig: "" }
+    hchalenkov:   { ig: "hc_halenkov" },
+    hostalkova:   { ig: "" },
+    lions_zlin:   { ig: "" },
+    metropol:     { ig: "" },
+    hcrejnoci:    { ig: "hcrejnoci" },
+    hovezibulls:  { ig: "hovezibulls" },
+    lhsports:     { ig: "" },
+    cocks:        { ig: "" },
+    roznovbruins: { ig: "roznov_bruins" },
+    vegas:        { ig: "" }
   };
   var IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.6.2-2 .4-.5.2-.8.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2C3 9.7 3 10 3 12s0 3.5.1 4.7c0 1.1.2 1.6.4 2 .2.5.4.8.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2 .4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.6-.2 2-.4.5-.2.8-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2 .1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.6-.4-2-.2-.5-.4-.8-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2-.4C15.5 4 15.1 4 12 4zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>';
 
-  /* Barvy týmů do komponent: část team-<slug> je na každém týmu (AHL Headless, sekce 7) – proužek u názvu. */
-  var teamCss = Object.keys(TEAM_EXTRA).map(function (slug) {
-    return ":is(ahl-standings,ahl-results,ahl-schedule)::part(team-" + slug + "){box-shadow:inset 3px 0 0 " +
-      TEAM_EXTRA[slug].color + ";padding-left:7px}";
-  }).join("\n");
-  document.head.appendChild(el("style", { id: "vx-team-colors" })).textContent = teamCss;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -110,7 +103,7 @@
       var ig = x.ig
         ? '<div class="vx-ig"><a href="https://www.instagram.com/' + esc(x.ig) + '/" target="_blank" rel="noopener">' + IG_SVG + esc(x.ig) + "</a></div>"
         : "";
-      return '<div class="vx-card" style="--c:' + esc(x.color || "#999") + '">' +
+      return '<div class="vx-card">' +
         '<a class="vx-card-link" href="?tym=' + encodeURIComponent(t.slug) + '">' +
         '<span class="vx-logo">' + logo + "</span>" +
         '<span class="vx-name">' + esc(t.name) + "</span>" + meta + "</a>" + ig + "</div>";
