@@ -1,0 +1,155 @@
+/* ==========================================================
+   VHHL × AHL Headless – vzhled komponent podle vhhl.cz
+   Barvy a rozměry převzaté z původních bloků vhhl.cz (vhhl-stat.js, vhhl-homepage.js, Týmy).
+   ========================================================== */
+:root {
+  --vx-accent: #a81f2a;
+  --vx-text: #1d1f27;
+  --vx-muted: #6b6f7a;
+  --vx-line: #e3e3e8;
+  --vx-border: #d9d9de;
+  --vx-card-hi: #f8f6f6;
+
+  --ahl-font: Abel, "Poppins", Helvetica, Arial, sans-serif; /* písmo widgetů na vhhl.cz */
+  --ahl-font-size: 15px;
+  --ahl-bg: #ffffff;
+  --ahl-surface: var(--vx-card-hi);
+  --ahl-text: var(--vx-text);
+  --ahl-muted: var(--vx-muted);
+  --ahl-border: var(--vx-line);
+  --ahl-accent: var(--vx-accent);
+  --ahl-live: #d6261c;
+  --ahl-radius: 12px;
+  --ahl-gap: 10px;
+  --ahl-logo-size: 22px;
+  --ahl-logo-size-large: 64px;
+}
+
+/* boxy jako .vs-card / .vr-card na vhhl.cz */
+:is(ahl-results, ahl-schedule, ahl-standings, ahl-leaders, ahl-team, ahl-player, ahl-match)::part(box) {
+  border-color: var(--vx-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+:is(ahl-results, ahl-schedule, ahl-standings, ahl-leaders, ahl-team, ahl-player, ahl-match)::part(title) {
+  color: var(--vx-accent);
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+ahl-leaders:not([view="cards"])::part(value),
+ahl-standings::part(points) { color: var(--vx-accent); font-weight: 800; }
+:is(ahl-results, ahl-schedule)::part(score) { color: var(--vx-accent); }
+:is(ahl-results, ahl-schedule)::part(group) { text-transform: uppercase; letter-spacing: .04em; }
+/* názvy týmů verzálkami jako na vhhl.cz */
+:is(ahl-standings, ahl-results, ahl-schedule)::part(team) { text-transform: uppercase; font-weight: 700; font-size: 12.5px; letter-spacing: .01em; }
+:is(ahl-team, ahl-player)::part(name) { text-transform: uppercase; }
+
+/* karty zápasů (view="cards"): vítěz tučně, poražený ztlumený, odehrané v šedém rámečku */
+:is(ahl-results, ahl-schedule)::part(match-card) { border-color: var(--vx-border); box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+:is(ahl-results, ahl-schedule)::part(match-card):hover { background: var(--vx-card-hi); }
+:is(ahl-results, ahl-schedule)::part(match-card status-live) { border-color: var(--ahl-live); }
+:is(ahl-results, ahl-schedule)::part(winner) { font-weight: 800; }
+:is(ahl-results, ahl-schedule)::part(loser) { opacity: .65; }
+:is(ahl-results, ahl-schedule)::part(match-status) { text-transform: uppercase; letter-spacing: .04em; }
+:is(ahl-results, ahl-schedule, ahl-match)::part(video) { color: var(--vx-accent); font-weight: 700; }
+
+/* /statistiky/: lídři kategorií jako karty vedle sebe */
+.vx-leader-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 0 0 26px; }
+ahl-leaders::part(leader-card) { border-color: var(--vx-border); box-shadow: 0 1px 2px rgba(0, 0, 0, .05); border-top: 4px solid var(--vx-accent); }
+ahl-leaders::part(card-value) { font-weight: 800; }
+
+/* hráč: výsledky zápasů z pohledu hráče */
+ahl-player::part(result-win) { color: #1f7a3a; }
+ahl-player::part(result-loss) { color: var(--vx-accent); }
+
+/* řaditelné tabulky (view="table", standings): seřazený sloupec zvýrazněn barvou VHHL */
+:is(ahl-leaders, ahl-standings)::part(th-sort) { cursor: pointer; }
+:is(ahl-leaders, ahl-standings)::part(th-sorted) { color: var(--vx-accent); }
+
+/* čára play-off: do play-off postupuje 8 týmů (row-pos-N = pozice v AHL, drží i po přeřazení) */
+ahl-standings::part(row-pos-8) { border-bottom: 2px dashed var(--vx-accent); }
+
+/* nadpisy bloků jako .vh-title (červený proužek) */
+.vx-block { margin: 0 0 26px; }
+.vx-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
+.vx-title { font-size: 17px; letter-spacing: .02em; color: var(--vx-accent); font-weight: 800; margin: 0; display: flex; align-items: center; gap: 9px; line-height: 1.2; }
+.vx-title::before { content: ""; width: 5px; height: 20px; border-radius: 2px; background: var(--vx-accent); flex: 0 0 auto; }
+.vx-more { font-size: 13px; font-weight: 600; color: var(--vx-accent) !important; text-decoration: none; white-space: nowrap; }
+.vx-more:hover { text-decoration: underline; }
+
+/* přepínač kategorií (Body / Góly / Asistence / Tresty) jako .vs-tabs */
+.vx-seg { display: flex; gap: 2px; padding: 4px; margin: 0 0 8px; border: 1px solid var(--vx-border); border-radius: 12px; background: #fff; }
+.vx-seg button { flex: 1; background: none; border: 0; border-radius: 8px; padding: 6px 4px; font: inherit; font-size: 12px; font-weight: 700; color: var(--vx-muted); cursor: pointer; white-space: nowrap; }
+.vx-seg button[aria-selected="true"] { background: var(--vx-accent); color: #fff; }
+.vx-seg button:focus-visible { outline: 2px solid var(--vx-accent); outline-offset: 2px; }
+
+/* ---------------- Týmy / Hráč ---------------- */
+.vx-root { max-width: 1100px; margin: 0 auto; color: var(--vx-text); font-size: 15px; line-height: 1.5; font-family: var(--ahl-font); }
+.vx-root *, .vx-root *::before, .vx-root *::after { box-sizing: border-box; }
+.vx-lead { font-size: 15px; color: var(--vx-muted); margin: 0 0 18px; line-height: 1.6; }
+.vx-lead a, .vx-back a { color: var(--vx-accent); }
+.vx-back { margin: 0 0 16px; font-size: 14px; font-weight: 600; }
+.vx-back a { text-decoration: none; }
+.vx-back a:hover { text-decoration: underline; }
+.vx-state { color: var(--vx-muted); font-size: 14px; }
+
+/* /statistiky/: výběr týmu jako .vs-flt */
+.vx-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 22px; font-size: 14px; }
+.vx-toolbar label { font-weight: 700; color: var(--vx-text); }
+.vx-toolbar select { font: inherit; font-size: 14px; text-transform: uppercase; padding: 6px 30px 6px 10px; border: 1px solid var(--vx-border); border-radius: 8px; background: #fff; color: var(--vx-text); min-width: 220px; max-width: 100%; }
+.vx-toolbar select:focus-visible { outline: 2px solid var(--vx-accent); outline-offset: 2px; }
+.vx-hint { color: var(--vx-muted); font-size: 13px; }
+
+/* /rozpis/ (podle .vr-intro, .vr-bar na vhhl.cz) */
+.vx-intro { margin: 0 0 18px; }
+.vx-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.vx-link { display: inline-block; font-size: 13px; font-weight: 700; color: var(--vx-accent) !important; text-decoration: none; border: 1px solid var(--vx-border); border-radius: 20px; padding: 4px 12px; line-height: 1.5; }
+.vx-link:hover { border-color: var(--vx-accent); }
+.vx-info { border: 1px solid var(--vx-border); border-radius: 12px; background: #fff; padding: 8px 14px; font-size: 14px; line-height: 1.6; }
+.vx-info summary { cursor: pointer; font-weight: 700; color: var(--vx-text); }
+.vx-info ul { margin: 8px 0 4px; padding-left: 20px; }
+.vx-info a { color: var(--vx-accent); }
+.vx-btn { font: inherit; font-size: 13px; font-weight: 700; color: var(--vx-accent); background: #fff; border: 1px solid var(--vx-border); border-radius: 20px; padding: 5px 14px; cursor: pointer; margin-left: auto; }
+.vx-btn:hover { border-color: var(--vx-accent); }
+.vx-btn:focus-visible { outline: 2px solid var(--vx-accent); outline-offset: 2px; }
+#vx-rozpis .vx-toolbar select { min-width: 180px; }
+.vx-foot { margin: 16px 0 0; font-size: 13px; color: var(--vx-muted); }
+@media print {
+  header.wp-block-template-part, footer.wp-block-template-part, .vx-intro, .vx-toolbar { display: none !important; }
+}
+
+/* karty týmů jako .vt-card */
+.vx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.vx-card { position: relative; border: 1px solid var(--vx-border); border-radius: 14px; background: #fff; padding: 18px 14px 14px; text-align: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); overflow: hidden; transition: background .15s ease, box-shadow .15s ease; }
+.vx-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c, #999); }
+.vx-card:hover { background: var(--vx-card-hi); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+.vx-card-link { display: block; color: inherit !important; text-decoration: none !important; }
+.vx-card-link::after { content: ""; position: absolute; inset: 0; } /* celá karta je odkaz */
+.vx-logo { width: 128px; height: 128px; margin: 6px auto 12px; display: flex; align-items: center; justify-content: center; }
+.vx-logo img { max-width: 100%; max-height: 100%; display: block; }
+.vx-fallback { width: 96px; height: 96px; border-radius: 50%; background: var(--c, #999); color: #fff; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
+.vx-name { display: block; font-weight: 800; font-size: 16px; line-height: 1.25; margin: 0 0 6px; color: #111; text-transform: uppercase; }
+.vx-meta { display: block; font-size: 13px; color: var(--vx-muted); }
+.vx-meta b { color: var(--vx-accent); }
+.vx-ig { position: relative; z-index: 1; margin-top: 6px; font-size: 13.5px; }
+.vx-ig a { color: var(--vx-accent); text-decoration: none; border-bottom: 1px solid rgba(168, 31, 42, .35); }
+.vx-ig a:hover { border-bottom-color: var(--vx-accent); }
+.vx-ig svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; fill: currentColor; }
+
+/* detail zápasu: výsledková tabule, průběh vlevo, hvězdy a statistiky vpravo, sestavy dole */
+.vx-match-head { margin: 0 0 24px; }
+.vx-match-sheet { margin: 24px 0 0; }
+ahl-match::part(team-title) { text-transform: uppercase; letter-spacing: .02em; }
+ahl-match::part(scoreboard) { border-top: 4px solid var(--vx-accent); }
+
+/* detail týmu: soupiska vlevo, zápasy vpravo */
+.vx-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.vx-main, .vx-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+@media (max-width: 860px) {
+  .vx-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .vx-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .vx-logo { width: 96px; height: 96px; }
+  .vx-name { font-size: 14px; }
+}
