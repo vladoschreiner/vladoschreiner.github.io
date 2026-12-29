@@ -111,7 +111,7 @@
         ? '<div class="vx-ig"><a href="https://www.instagram.com/' + esc(x.ig) + '/" target="_blank" rel="noopener">' + IG_SVG + esc(x.ig) + "</a></div>"
         : "";
       return '<div class="vx-card" style="--c:' + esc(x.color || "#999") + '">' +
-        '<a class="vx-card-link" href="/tymy-2/?tym=' + encodeURIComponent(t.slug) + '">' +
+        '<a class="vx-card-link" href="?tym=' + encodeURIComponent(t.slug) + '">' +
         '<span class="vx-logo">' + logo + "</span>" +
         '<span class="vx-name">' + esc(t.name) + "</span>" + meta + "</a>" + ig + "</div>";
     }).join("");
